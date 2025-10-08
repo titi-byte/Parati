@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #f5ebe0, #e8dcc3);
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* --- Contenedor principal --- */
+.book-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1500px;
+  width: 100%;
+}
+
+/* --- Libro --- */
+.book {
+  position: relative;
+  width: 320px;
+  height: 460px;
+  perspective: 1200px;
+  cursor: pointer;
+  transition: transform 0.6s ease;
+}
+
+.book:hover {
+  transform: scale(1.03);
+}
+
+/* --- Tapa del libro --- */
+.cover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #8b5e3c, #b98b64);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  transform-origin: left;
+  transform: rotateY(0deg);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  transition: transform 1s ease-in-out;
+}
+
+.cover h1 {
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+.cover p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-top: 8px;
+}
+
+/* --- Página interior --- */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fffdf8;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+  color: #3b2f23;
+  opacity: 0;
+  overflow-y: auto;
+  transition: opacity 0.6s ease-in-out 0.4s;
+}
+
+.page-content {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-in-out 0.8s, transform 0.6s ease-in-out 0.8s;
+}
+
+.page h2 {
+  color: #805a3b;
+  margin-bottom: 12px;
+  font-size: 1.3rem;
+}
+
+/* --- Efecto al abrir --- */
+.book.open .cover {
+  transform: rotateY(-180deg);
+}
+
+.book.open .page {
+  opacity: 1;
+}
+
+.book.open .page-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- Lomo del libro --- */
+.book::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -8px;
+  width: 8px;
+  height: 100%;
+  background: #7a5638;
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+  box-shadow: inset 2px 0 5px rgba(0,0,0,0.2);
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .book {
+    width: 250px;
+    height: 360px;
+  }
+
+  .cover h1 {
+    font-size: 1.3rem;
+  }
+
+  .page {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .book {
+    width: 220px;
+    height: 320px;
+  }
+
+  .cover h1 {
+    font-size: 1.1rem;
+  }
+
+  .cover p {
+    font-size: 0.8rem;
+  }
+
+  .page h2 {
+    font-size: 1.1rem;
+  }
+
+  .page p {
+    font-size: 0.9rem;
+  }
+}
